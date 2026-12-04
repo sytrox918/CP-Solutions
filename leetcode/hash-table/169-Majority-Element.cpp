@@ -1,21 +1,21 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        unordered_map<int, int> freq;
-        int n = nums.size();
+        int candidate = 0;
+        int count = 0;
 
-        // 1. Count frequencies
-        for (int x : nums) {
-            freq[x]++; 
-        }
-
-        // 2. Find element with frequency > n/2
-        for (const auto& it : freq) {
-            if (it.second > n / 2) {
-                return it.first;
+        for (int num : nums) {
+            if (count == 0) {
+                candidate = num;
+            }
+            
+            if (num == candidate) {
+                count++;
+            } else {
+                count--;
             }
         }
 
-        return -1; // Fallback return for compiler safety
+        return candidate;
     }
 };
