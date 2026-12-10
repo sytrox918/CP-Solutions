@@ -1,29 +1,21 @@
 class Solution {
 public:
     double myPow(double x, int n) {
-        long long nn = n;
-        long double ans = 1.0;
+        long long N = n;
+        bool isNeg = N < 0;
+        if (isNeg) N = -N;
+
         long double base = x;
+        long double ans = 1.0;
 
-        if (nn < 0) {
-            nn = -nn;
-        }
-
-        while (nn > 0) {
-            if (nn % 2 == 1) {
-                ans = ans * base;
-                nn = nn - 1;
+        while (N > 0) {
+            if (N % 2 == 1) {
+                ans *= base;
             }
-            else {
-                base = base * base;
-                nn = nn / 2;
-            }
+            base *= base;
+            N /= 2;
         }
 
-        if (n < 0) {
-            return 1.0 / ans;
-        }
-
-        return ans;
+        return isNeg ? 1.0 / ans : ans;
     }
 };
