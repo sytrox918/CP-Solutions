@@ -8,28 +8,18 @@ class Solution {
         vector<int> neg;
         int t = i;
         while (j<n){
-            if(t<=j && arr[t]<0){
-                if(t<i+1){
-                    neg.push_back(arr[t]);
-                    i++;
-                    j++;
-                    t++;
-                }
-                else{
-                    neg.push_back(arr[t]);
-                    i++;
-                    j++;                    
-                }
-            }
-            else if(t<=j && arr[t]>=0) {
+            t = max(t,i);
+            while(t<=j && arr[t]>=0){
                 t++;
             }
-            else if(t>j){
-                neg.push_back(0);
-                i++;
-                j++;
+            if(t<=j){
+                neg.push_back(arr[t]);
             }
-    
+            else{
+                neg.push_back(0);
+            }
+            i++;
+            j++;
         }
         return neg;
     }
